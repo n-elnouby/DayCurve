@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caffeine Calculator: How Much Caffeine Is Left at Bedtime? | DayCurve</title>
+<meta name="description" content="Free caffeine calculator. Add your coffee, tea or energy drinks and your bedtime to see how much caffeine is still active when you go to sleep, when it drops below 50 mg, and the latest time for another coffee.">
+<meta name="apple-itunes-app" content="app-id=6816476757">
+<link rel="canonical" href="https://n-elnouby.github.io/DayCurve/caffeine-calculator.html">
+<link rel="alternate" hreflang="en" href="https://n-elnouby.github.io/DayCurve/caffeine-calculator.html">
+<link rel="alternate" hreflang="de" href="https://n-elnouby.github.io/DayCurve/de/koffein-rechner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Caffeine Calculator: How Much Caffeine Is Left at Bedtime? | DayCurve">
+<meta property="og:description" content="Free caffeine calculator. Add your coffee, tea or energy drinks and your bedtime to see how much caffeine is still active when you go to sleep, when it drops below 50 mg, and the latest time for another coffee.">
+<meta property="og:url" content="https://n-elnouby.github.io/DayCurve/caffeine-calculator.html">
+<style>
+:root { --ink:#1b1b1f; --muted:#6b6b74; --bg:#faf8f5; --card:#fff; --sunk:#f0ece6; --line:#e5e0d8; --accent:#e8622a; --accent-text:#b8460f; --accent-soft:#fcebe2; --good:#0f7a5c; --shadow:0 1px 2px rgba(0,0,0,.05), 0 10px 28px rgba(0,0,0,.07); }
+@media (prefers-color-scheme: dark) { :root { --ink:#f1efec; --muted:#a3a3ab; --bg:#141416; --card:#1e1e22; --sunk:#26262b; --line:#303036; --accent-text:#ff9a66; --accent-soft:rgba(232,98,42,.16); --good:#5fc9a8; --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35); } }
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width: 800px; margin: 0 auto; padding: 32px 16px 80px; }
+nav { display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom: 36px; font-weight:600; align-items:center; }
+nav a { text-decoration:none; color: var(--accent-text); }
+nav a.here { color: var(--ink); }
+nav .lang { margin-left:auto; border:1px solid var(--line); border-radius:999px; padding:2px 12px; font-size:15px; }
+a { color: var(--accent-text); }
+.eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:13px; font-weight:700; color:var(--accent-text); margin:0 0 6px; }
+h1 { font-size: clamp(34px, 6vw, 48px); line-height:1.1; margin: 0 0 12px; letter-spacing:-.02em; }
+h2 { font-size: 24px; margin: 44px 0 8px; }
+.lead { font-size:19px; color:var(--muted); margin:0 0 28px; }
+.calc { background:var(--card); border-radius:22px; box-shadow:var(--shadow); padding:20px; display:grid; gap:18px; }
+.calc h3 { margin:0 0 8px; font-size:17px; }
+.drink { display:grid; grid-template-columns: minmax(0,1fr) 96px 112px 40px; gap:8px; align-items:center; margin-bottom:8px; }
+.calc select, .calc input[type=number], .calc input[type=time] { width:100%; font:inherit; font-size:17px; padding:9px 10px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.calc select:focus, .calc input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.mg { position:relative; }
+.mg input { padding-right:34px !important; }
+.mg span { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:14px; pointer-events:none; }
+.rm { width:40px; height:40px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:20px; cursor:pointer; }
+.add { font:inherit; font-weight:600; color:var(--accent-text); background:none; border:0; padding:4px 0; cursor:pointer; }
+.bedrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.bedrow input { max-width:140px; }
+.checks label { display:flex; gap:10px; align-items:flex-start; margin:6px 0; font-size:16px; cursor:pointer; }
+.checks input { margin-top:5px; width:18px; height:18px; accent-color: var(--accent); }
+.half { font-size:15px; color:var(--muted); margin:4px 0 0; }
+.go { justify-self:start; font:inherit; font-weight:700; color:#fff; background:#c94a12; border:0; border-radius:14px; padding:12px 22px; cursor:pointer; }
+.err { color:var(--accent-text); font-weight:600; margin:0; }
+[hidden] { display:none !important; }
+.result { margin-top:22px; display:grid; gap:14px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:12px; }
+.stat { background:var(--card); border-radius:18px; padding:14px 16px; box-shadow:var(--shadow); }
+.stat .k { font-size:14px; color:var(--muted); font-weight:600; }
+.stat .v { font-size:28px; font-weight:800; line-height:1.15; margin:4px 0 2px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.stat .v.ok { color:var(--good); } .stat .v.bad { color:var(--accent-text); }
+.stat .s { font-size:14px; color:var(--muted); }
+.chartbox { background:var(--card); border-radius:18px; padding:14px 16px; box-shadow:var(--shadow); }
+.chartbox h3 { margin:0 0 6px; font-size:17px; }
+.chartbox svg { width:100%; height:auto; display:block; }
+.chartbox svg text { fill:var(--muted); font-size:12px; font-family:inherit; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--muted); margin:8px 0 0; padding:0; list-style:none; }
+.legend li::before { content:""; display:inline-block; width:18px; border-top:3px solid var(--accent); vertical-align:middle; margin-right:6px; }
+.legend li.safe::before { border-top:2px dashed var(--good); } .legend li.bed::before { border-top:2px solid var(--muted); }
+.cta { background:var(--accent-soft); border-radius:20px; padding:20px; margin-top:32px; }
+.cta h3 { margin:0 0 6px; font-size:21px; } .cta p { margin:0 0 14px; }
+.btn { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:var(--bg); text-decoration:none; border-radius:14px; padding:9px 18px; }
+.btn small { display:block; font-size:11px; line-height:1.2; } .btn b { display:block; font-size:19px; line-height:1.2; }
+.btn svg { width:22px; height:22px; }
+ol.how { padding-left:20px; } ol.how li { margin-bottom:10px; }
+details { background:var(--card); border-radius:16px; padding:14px 18px; margin:10px 0; box-shadow:var(--shadow); }
+summary { font-weight:700; cursor:pointer; }
+details p { margin:8px 0 0; color:var(--muted); }
+footer { margin-top:48px; font-size:14px; color:var(--muted); }
+@media (max-width: 560px) { .drink { grid-template-columns: minmax(0,1fr) 88px; } .drink .tm { grid-column:1; } .drink .rm { grid-column:2; justify-self:end; } }
+</style>
+</head>
+<body><main>
+<nav aria-label="Main"><a href="./">DayCurve</a><a href="caffeine-calculator.html" class="here" aria-current="page">Caffeine calculator</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a class="lang" href="de/koffein-rechner.html" hreflang="de" lang="de">Deutsch</a></nav>
+<p class="eyebrow">Free calculator</p>
+<h1>Caffeine calculator</h1>
+<p class="lead">Add what you drink today and when you go to bed. You'll see how much caffeine is still in your body at bedtime, when it falls below a sleep-friendly level, and the latest time for one more coffee.</p>
+<form class="calc" id="caf" novalidate>
+<div><h3>Today's drinks</h3><div id="drinks"></div><button type="button" class="add" id="add">+ Add a drink</button></div>
+<div class="bedrow"><label for="bed"><h3 style="margin:0">Bedtime</h3></label><input type="time" id="bed" name="bed" value="23:00"></div>
+<div class="checks"><h3>What changes your half-life</h3><label><input type="checkbox" name="smoker"> I smoke (faster, × 0.6)</label><label><input type="checkbox" name="pill"> Hormonal contraceptive (slower, × 1.8)</label><label><input type="checkbox" name="pregnant"> Pregnant (much slower, × 2.5)</label><label><input type="checkbox" name="slow"> Sensitive to caffeine / slow metaboliser (× 1.5)</label><p class="half" id="half"></p></div>
+<p class="err" id="err" hidden>Add at least one drink with a time, and a bedtime.</p>
+<button type="submit" class="go">Calculate</button>
+</form>
+<div class="result" id="out" hidden aria-live="polite"></div>
+<div class="cta"><h3>Let DayCurve do this all day</h3><p>DayCurve logs drinks from major brands or the barcode on the can, draws this curve live, and puts your cut-off on the Lock Screen, in a widget and on your Apple Watch. It also learns your body clock to time light and sleep. Free, no account.</p>
+<a class="btn" href="https://apps.apple.com/app/id6816476757"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
+<h2>How it works</h2>
+<ol class="how"><li>Caffeine is absorbed over about 45 minutes and then broken down at a steady rate. The calculator uses a standard one-compartment model (the Bateman function) with an average half-life of 5 hours, the same as the DayCurve app.</li><li>Half-life varies a lot between people, from about 2 to 12 hours. Smoking speeds it up; hormonal contraceptives, pregnancy and some genes slow it down.</li><li><strong>Sleep-friendly level:</strong> DayCurve aims for 50 mg or less at bedtime, about the caffeine in a cup of black tea. In one study, 400 mg taken even 6 hours before bed cut sleep by more than an hour (Drake et al., 2013).</li><li><strong>Daily limit:</strong> the European Food Safety Authority (EFSA) considers up to 400 mg a day safe for healthy adults (200 mg in pregnancy), and up to 200 mg at once.</li></ol>
+<h2>Questions</h2>
+<details><summary>How long does caffeine stay in your body?</summary><p>With an average half-life of 5 hours, half of a coffee is still active 5 hours later and a quarter after 10 hours. A 100 mg coffee at 4 pm still leaves about 40 mg at 11 pm.</p></details><details><summary>When should I have my last coffee?</summary><p>For a single 100 mg coffee and an average half-life, about 5–6 hours before bed keeps you under 50 mg. More coffee earlier in the day, a stronger drink or a slower half-life push it earlier. The calculator works out the time for your drinks and bedtime.</p></details><details><summary>How much caffeine is in my drink?</summary><p>Roughly: espresso 63 mg, a mug of filter coffee 100 mg, black tea 50 mg, green tea 30 mg, a 250 ml energy drink 80 mg, a can of cola 32 mg. Coffee varies a lot by bean and brew, so pick the closest drink or enter your own mg.</p></details><details><summary>Is my data stored?</summary><p>No. Everything is calculated in your browser and nothing is sent anywhere.</p></details>
+<footer><p>DayCurve is made by noubyte, an independent developer in Hamburg. Estimates only, not medical advice.</p></footer>
+</main>
+<script>
+(function () {
+  var L = {"bed": "At bedtime", "bed_ok": "under 50 mg: sleep-friendly", "bed_bad": "above the 50 mg sleep-friendly level", "below": "Below 50 mg from", "below_sub": "when caffeine stops getting in the way of sleep", "never": "All day", "never_sub": "you never go above 50 mg", "peak": "Peak", "peak_sub": "at {t}", "last": "Last drink by", "last_sub": "latest time for your last drink ({mg} mg) to stay under 50 mg at bedtime", "closed": "Skip it", "closed_sub": "your earlier drinks already leave too much at bedtime for one more", "total": "Today's total", "total_sub": "of {mg} mg a day (EFSA)", "half": "Your half-life: {v} h", "chart": "Active caffeine today", "l_curve": "Active caffeine", "l_safe": "50 mg sleep-friendly level", "l_bed": "Bedtime", "error": "Add at least one drink with a time, and a bedtime.", "other_mg": "Other (enter mg)", "remove": "Remove", "drink": "Today's drinks", "time": "at"}, DRINKS = [["filter", 100, "Filter coffee (mug)"], ["espresso", 63, "Espresso"], ["double", 126, "Double espresso"], ["cappuccino", 63, "Cappuccino"], ["latte", 126, "Latte (2 shots)"], ["americano", 126, "Americano"], ["coldbrew", 150, "Cold brew"], ["blacktea", 50, "Black tea"], ["greentea", 30, "Green tea"], ["matcha", 60, "Matcha"], ["energy", 80, "Energy drink (250 ml)"], ["energy500", 160, "Energy drink (500 ml)"], ["cola", 32, "Cola (330 ml)"], ["preworkout", 200, "Pre-workout (1 scoop)"]], lang = document.documentElement.lang;
+  var list = document.getElementById('drinks'), f = document.getElementById('caf'), out = document.getElementById('out'), err = document.getElementById('err');
+  var KA = 4, SAFE = 50;
+
+  function halfLife() {
+    var h = 5;
+    if (f.smoker.checked) h *= 0.6;
+    if (f.pill.checked) h *= 1.8;
+    if (f.pregnant.checked) h *= 2.5;
+    if (f.slow.checked) h *= 1.5;
+    return Math.min(12, Math.max(2, h));
+  }
+  function showHalf() { document.getElementById('half').textContent = L.half.replace('{v}', halfLife().toLocaleString(lang, { maximumFractionDigits: 1 })); }
+  ['smoker', 'pill', 'pregnant', 'slow'].forEach(function (k) { f[k].addEventListener('change', showHalf); });
+  showHalf();
+
+  function row(id, time) {
+    var d = document.createElement('div'); d.className = 'drink';
+    var opts = DRINKS.map(function (x) { return '<option value="' + x[0] + '" data-mg="' + x[1] + '"' + (x[0] === id ? ' selected' : '') + '>' + x[2] + '</option>'; }).join('')
+      + '<option value="other">' + L.other_mg + '</option>';
+    var mg = (DRINKS.filter(function (x) { return x[0] === id; })[0] || [0, 100])[1];
+    d.innerHTML = '<select aria-label="' + L.drink + '">' + opts + '</select>'
+      + '<div class="mg"><input type="number" inputmode="numeric" min="0" max="1000" value="' + mg + '" aria-label="mg"><span>mg</span></div>'
+      + '<input class="tm" type="time" value="' + time + '" aria-label="' + L.time + '">'
+      + '<button type="button" class="rm" aria-label="' + L.remove + '">×</button>';
+    var sel = d.querySelector('select'), num = d.querySelector('input[type=number]');
+    sel.addEventListener('change', function () { var o = sel.selectedOptions[0]; if (o.dataset.mg) num.value = o.dataset.mg; else { num.value = ''; num.focus(); } });
+    num.addEventListener('input', function () { var o = sel.selectedOptions[0]; if (o.dataset.mg && +num.value !== +o.dataset.mg) sel.value = 'other'; });
+    d.querySelector('.rm').addEventListener('click', function () { d.remove(); });
+    list.appendChild(d);
+  }
+  row('filter', '08:00'); row('cappuccino', '14:30');
+  document.getElementById('add').addEventListener('click', function () {
+    var last = list.querySelector('.drink:last-child .tm'), t = '16:00';
+    if (last && last.value) { var m = mins(last.value) + 180; t = clock(Math.min(m, 23 * 60)); }
+    row('filter', t);
+  });
+
+  function mins(v) { var p = String(v).split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function clock(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  function fmt(m) { var d = new Date(2000, 0, 1, 0, 0); d.setMinutes(Math.round(m)); return d.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }); }
+
+  function model(h) {
+    var ke = Math.log(2) / h;
+    function contrib(mg, t) { if (t <= 0 || mg <= 0) return 0; return Math.max(0, mg * KA / (KA - ke) * (Math.exp(-ke * t) - Math.exp(-KA * t))); }
+    return {
+      contrib: contrib,
+      level: function (at, doses) { return doses.reduce(function (a, d) { return a + contrib(d.mg, (at - d.m) / 60); }, 0); }
+    };
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var doses = [];
+    list.querySelectorAll('.drink').forEach(function (d) {
+      var mg = parseFloat(d.querySelector('input[type=number]').value), t = d.querySelector('.tm').value;
+      if (t && mg > 0) doses.push({ m: mins(t), mg: mg });
+    });
+    var bedV = f.bed.value;
+    if (!doses.length || !bedV) { err.hidden = false; out.hidden = true; return; }
+    err.hidden = true;
+    doses.sort(function (a, b) { return a.m - b.m; });
+    var first = doses[0].m, bed = mins(bedV);
+    if (bed <= first) bed += 1440;
+    var M = model(halfLife());
+    var atBed = M.level(bed, doses);
+
+    var peak = { m: first, mg: 0 };
+    for (var t = first; t <= bed; t += 5) { var l = M.level(t, doses); if (l > peak.mg) peak = { m: t, mg: l }; }
+    // From when it stays below 50 mg (after the last time it is above).
+    var lastAbove = null;
+    for (var t2 = first; t2 <= first + 36 * 60; t2 += 5) if (M.level(t2, doses) > SAFE) lastAbove = t2;
+    var wasAbove = lastAbove !== null, below = wasAbove ? lastAbove + 5 : null;
+
+    // Latest time for the last drink of the day so bedtime stays at or under 50 mg (the app's cutoff search).
+    var lastDose = doses[doses.length - 1], earlier = doses.slice(0, -1), next = lastDose.mg;
+    var base = M.level(bed, earlier);
+    function bedIf(at) { return base + M.contrib(next, (bed - at) / 60); }
+    var start = earlier.length ? earlier[0].m : bed - 20 * 60, latest = bed - 60, cut = null;
+    if (bedIf(start) <= SAFE) {
+      if (bedIf(latest) <= SAFE) cut = latest;
+      else { var lo = start, hi = latest; while (hi - lo > 1) { var mid = (lo + hi) / 2; if (bedIf(mid) <= SAFE) lo = mid; else hi = mid; } cut = lo; }
+    }
+
+    var total = doses.reduce(function (a, d) { return a + d.mg; }, 0), limit = f.pregnant.checked ? 200 : 400;
+    function mg(v) { return Math.round(v) + ' mg'; }
+    function stat(k, v, s, cls) { return '<div class="stat"><div class="k">' + k + '</div><div class="v' + (cls ? ' ' + cls : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
+    var ok = atBed <= SAFE;
+    out.innerHTML = '<div class="stats">'
+      + stat(L.bed, mg(atBed), ok ? L.bed_ok : L.bed_bad, ok ? 'ok' : 'bad')
+      + (wasAbove ? stat(L.below, fmt(below), L.below_sub) : stat(L.below, L.never, L.never_sub, 'ok'))
+      + stat(L.peak, mg(peak.mg), L.peak_sub.replace('{t}', fmt(peak.m)))
+      + (cut === null ? stat(L.last, L.closed, L.closed_sub, 'bad') : stat(L.last, fmt(cut), L.last_sub.replace('{mg}', Math.round(next)), lastDose.m <= cut ? 'ok' : 'bad'))
+      + stat(L.total, mg(total), L.total_sub.replace('{mg}', limit), total > limit ? 'bad' : '')
+      + '</div>' + chart(M, doses, first, bed, peak.mg);
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  function chart(M, doses, first, bed, peakMg) {
+    var W = 640, H = 240, l = 48, r = 12, t = 12, b = 26;
+    var x0 = Math.floor((first - 30) / 60) * 60, x1 = Math.ceil((bed + 120) / 60) * 60;
+    var top = Math.max(80, Math.ceil(peakMg * 1.15 / 50) * 50);
+    function x(m) { return l + (W - l - r) * (m - x0) / (x1 - x0); }
+    function y(v) { return t + (H - t - b) * (1 - v / top); }
+    var pts = [];
+    for (var m = x0; m <= x1; m += 5) pts.push(x(m).toFixed(1) + ' ' + y(M.level(m, doses)).toFixed(1));
+    var s = '<div class="chartbox"><h3>' + L.chart + '</h3><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L.chart + '">';
+    var step = top <= 150 ? 50 : top <= 400 ? 100 : 200;
+    for (var v = 0; v <= top; v += step) {
+      s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="var(--line)"/>';
+      s += '<text x="' + (l - 6) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+    }
+    var span = (x1 - x0) / 60, every = span > 16 ? 4 : span > 9 ? 3 : 2;
+    for (var hh = x0; hh <= x1; hh += 60 * every) s += '<text x="' + x(hh).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + fmt(hh) + '</text>';
+    s += '<path d="M' + x(x0).toFixed(1) + ' ' + y(0) + ' L' + pts.join(' L') + ' L' + x(x1).toFixed(1) + ' ' + y(0) + 'Z" fill="var(--accent)" fill-opacity=".14"/>';
+    s += '<path d="M' + pts.join(' L') + '" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + y(SAFE).toFixed(1) + '" y2="' + y(SAFE).toFixed(1) + '" stroke="var(--good)" stroke-width="2" stroke-dasharray="6 5"/>';
+    s += '<line x1="' + x(bed).toFixed(1) + '" x2="' + x(bed).toFixed(1) + '" y1="' + t + '" y2="' + (H - b) + '" stroke="var(--muted)" stroke-width="2"/>';
+    s += '<text x="' + (x(bed) - 4).toFixed(1) + '" y="' + (t + 12) + '" text-anchor="end">☾ ' + fmt(bed) + '</text>';
+    doses.forEach(function (d) { s += '<circle cx="' + x(d.m).toFixed(1) + '" cy="' + y(0).toFixed(1) + '" r="4" fill="var(--accent)"/>'; });
+    return s + '</svg><ul class="legend"><li>' + L.l_curve + ' (mg)</li><li class="safe">' + L.l_safe + '</li><li class="bed">' + L.l_bed + '</li></ul></div>';
+  }
+})();
+</script>
+</body>
+</html>
